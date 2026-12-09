@@ -1,0 +1,37 @@
+name: Capture simulator
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ios/HeadsUp/DiagnosticsView.swift
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select an available iPhone simulator
+        run: |
+          set -eu
+          device=$(xcrun simctl list devices available -j | python3 -c 'import sys,json; print(next(d["udid"] for group in reversed(list(json.load(sys.stdin)["devices"].values())) for d in group if "iPhone" in d["name"] and "Pro" in d["name"]))')
+          echo "DEVICE=$device" >> "$GITHUB_ENV"
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+      - name: Build and capture the generated depth fixture
+        run: |
+          set -eu
+          xcodebuild -quiet -project ios/HeadsUp.xcodeproj -scheme HeadsUp -destination "id=$DEVICE" -derivedDataPath "$RUNNER_TEMP/build" CODE_SIGNING_ALLOWED=NO build
+          app="$RUNNER_TEMP/build/Build/Products/Debug-iphonesimulator/HeadsUp.app"
+          bundle=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")
+          xcrun simctl install "$DEVICE" "$app"
+          xcrun simctl privacy "$DEVICE" grant all "$bundle"
+          xcrun simctl status_bar "$DEVICE" override --time '9:41'
+          xcrun simctl launch "$DEVICE" "$bundle" -simulateSensors YES
+          sleep 12
+          xcrun simctl io "$DEVICE" screenshot "$RUNNER_TEMP/simulated-depth.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulated-depth
+          path: ${{ runner.temp }}/simulated-depth.png
