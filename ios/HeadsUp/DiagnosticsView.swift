@@ -219,14 +219,103 @@ final class DiagnosticsModel: ObservableObject, DepthProviderDelegate {
     }
 }
 
+/// A top-to-bottom view of the nine sampled sectors. Dot size and color encode range;
+/// the text gives the measured value, including an explicit unknown state.
+private struct SimulatedDepthPanel: View {
+    let cells: [DepthCell]
+    let reading: HazardReading
+    let message: String
+    private let amber = Color(red: 1, green: 0.74, blue: 0.38)
+    private let mint = Color(red: 0.68, green: 0.88, blue: 0.82)
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            ViewThatFits(in: .horizontal) {
+                HStack { title; Spacer(); source }
+                VStack(alignment: .leading, spacing: 6) { title; source }
+            }
+            Divider()
+            HStack(alignment: .firstTextBaseline) {
+                Text("Depth field").font(.title2.weight(.semibold))
+                Spacer()
+                Text("METERS").font(.caption.monospaced()).foregroundStyle(mint)
+            }
+            HStack(spacing: 4) {
+                ForEach(["Left", "Forward", "Right"], id: \.self) { label in
+                    Text(label).font(.caption).foregroundStyle(.secondary).frame(maxWidth: .infinity)
+                }
+            }
+            VStack(spacing: 4) {
+                ForEach(0..<3) { row in
+                    HStack(spacing: 4) {
+                        ForEach(0..<3) { column in
+                            sector(row: row, column: column)
+                        }
+                    }
+                }
+            }
+            HStack {
+                Image(systemName: "waveform.path.ecg").foregroundStyle(mint)
+                Text(reading.state.rawValue.replacingOccurrences(of: "_", with: " ").capitalized)
+                    .font(.headline)
+                Spacer()
+                Text("\(Int(reading.validCoverage * 100))% coverage").font(.subheadline.monospacedDigit())
+            }
+            Divider()
+            LabeledContent("Nearest patch", value: reading.nearestMeters.map { String(format: "%.2f m", $0) } ?? "Unknown")
+            LabeledContent("Closing rate", value: reading.closingMetersPerSecond.map { String(format: "%.2f m/s", $0) } ?? "Unknown")
+            LabeledContent("Estimated approach time", value: reading.timeToContact.map { String(format: "%.1f s", $0) } ?? "Unknown")
+            Text(message).font(.footnote).foregroundStyle(.secondary)
+        }
+        .monospacedDigit()
+    }
+
+    private var title: some View { Text("HeadsUp").font(.largeTitle.weight(.bold)) }
+    private var source: some View {
+        Label("Simulated sensors", systemImage: "cpu")
+            .font(.subheadline.weight(.semibold)).foregroundStyle(amber)
+            .accessibilityIdentifier("simulatedSensorsBanner")
+    }
+
+    private func sector(row: Int, column: Int) -> some View {
+        let index = row * 3 + column
+        let cell = cells.indices.contains(index) ? cells[index] : nil
+        let meters = cell.flatMap { $0.confidence >= 1 ? $0.meters : nil }
+        let near = meters.map { max(0, min(1, (4 - $0) / 3.65)) } ?? 0
+        let ink = meters == nil ? Color.gray : (near > 0.65 ? amber : mint)
+        return VStack(alignment: .leading, spacing: 10) {
+            Canvas { context, size in
+                guard meters != nil else { return }
+                let pitch = size.width / 9
+                let radius = min(pitch * 0.37, 1.0 + CGFloat(near) * 2.8)
+                for y in 0..<3 {
+                    for x in 0..<9 {
+                        let cx = (CGFloat(x) + 0.5) * pitch
+                        let cy = (CGFloat(y) + 0.5) * size.height / 3
+                        let rect = CGRect(x: cx-radius, y: cy-radius, width: 2*radius, height: 2*radius)
+                        context.fill(Path(ellipseIn: rect), with: .color(ink.opacity(0.85)))
+                    }
+                }
+            }.frame(height: 28).accessibilityHidden(true)
+            Text(meters.map { String(format: "%.2f", $0) } ?? "—")
+                .font(.system(.title2, design: .monospaced).weight(.medium))
+        }
+        .padding(10).frame(maxWidth: .infinity, alignment: .leading)
+        .background(ink.opacity(0.13), in: RoundedRectangle(cornerRadius: 5))
+        .foregroundStyle(ink)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Row \(row+1), column \(column+1), \(meters.map { String(format: "%.2f meters", $0) } ?? "unknown")")
+    }
+}
+
 struct DiagnosticsView: View {
     @StateObject private var model = DiagnosticsModel()
     var body: some View {
         ScrollView { VStack(alignment: .leading, spacing: 14) {
             if SessionLog.sensorMode == "simulated" {
-                Text("SIMULATED SENSORS").font(.headline).frame(maxWidth: .infinity).padding(8)
-                    .background(Color.orange).foregroundStyle(.black).accessibilityIdentifier("simulatedSensorsBanner")
-            }
+                SimulatedDepthPanel(cells: model.cells, reading: model.reading, message: model.message)
+                Text("Fixture image").font(.headline)
+            } else {
             Text("HeadsUp").font(.largeTitle.bold())
             Text("Research prototype · awareness aid").font(.subheadline).foregroundStyle(.secondary)
             Text(model.reading.state.rawValue).font(.system(size: 30, weight: .bold, design: .rounded))
@@ -238,6 +327,7 @@ struct DiagnosticsView: View {
                 GridRow { Text("Closing rate"); Text(model.reading.closingMetersPerSecond.map { String(format: "%.2f m/s", $0) } ?? "Unknown") }
                 GridRow { Text("Estimated approach time"); Text(model.reading.timeToContact.map { String(format: "%.1f s", $0) } ?? "Unknown") }
             }.font(.headline).accessibilityElement(children: .contain)
+            }
             Group {
                 if let img = model.preview {
                     Image(uiImage: img).resizable().scaledToFit()
