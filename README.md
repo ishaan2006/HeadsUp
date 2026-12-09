@@ -4,6 +4,15 @@
 
 I built HeadsUp around two independent sensing paths. An iPhone turns scene depth into directional audio cues. An Arduino belt measures range and drives its own buzzer, so losing the phone connection leaves the belt working. Bluetooth lets a belt event request an object lookup from the phone.
 
+```mermaid
+flowchart LR
+    L[iPhone LiDAR] --> D[Depth grid] --> A[Directional audio]
+    U[Ultrasonic sensor] --> B[Arduino Uno R4] --> Z[Belt buzzer]
+    B -. BLE lookup trigger .-> I[iPhone]
+    I -->|Camera frame| F[Flask detector]
+    F -->|Bounding boxes| I
+```
+
 ## On the bench
 
 | Trial | Observed behavior |

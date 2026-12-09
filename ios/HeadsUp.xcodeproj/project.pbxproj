@@ -1,0 +1,562 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2ADBE8963612C6E878F1045D /* SignReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 911AA78E586112486F488559 /* SignReaderTests.swift */; };
+		3AA1021378DEEDAD8B9781E9 /* DeviceTrialUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6571F7B81B5D34191BC5A5FF /* DeviceTrialUITests.swift */; };
+		481BA88C10E5D210C1520B4F /* BeltBLEParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7215EA9F676AC80AA92C1157 /* BeltBLEParser.swift */; };
+		863EB8FC6A3EF27C9878D94E /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EF390CD303B588A0E141B5B1 /* Foundation.framework */; };
+		A00000000000000000000001 /* HeadsUpApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000001 /* HeadsUpApp.swift */; };
+		A00000000000000000000002 /* DiagnosticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000002 /* DiagnosticsView.swift */; };
+		A00000000000000000000003 /* HazardLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000003 /* HazardLogic.swift */; };
+		A00000000000000000000004 /* DepthProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000004 /* DepthProvider.swift */; };
+		A00000000000000000000005 /* AlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000005 /* AlertController.swift */; };
+		A00000000000000000000006 /* HazardLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000006 /* HazardLogicTests.swift */; };
+		A00000000000000000000008 /* ObjectQueryInterface.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000008 /* ObjectQueryInterface.swift */; };
+		A00000000000000000000011 /* ObjectQueryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000011 /* ObjectQueryService.swift */; };
+		A00000000000000000000012 /* QueryDepthSampler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000012 /* QueryDepthSampler.swift */; };
+		A00000000000000000000013 /* QueryGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000013 /* QueryGeometry.swift */; };
+		A00000000000000000000014 /* QueryLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000014 /* QueryLogicTests.swift */; };
+		A00000000000000000000015 /* SessionLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000015 /* SessionLog.swift */; };
+		A00000000000000000000016 /* ScreenSnapshotter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000016 /* ScreenSnapshotter.swift */; };
+		A00000000000000000000017 /* SensorFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000017 /* SensorFixture.swift */; };
+		A00000000000000000000018 /* SimulationLaunchOptionsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00000000000000000000018 /* SimulationLaunchOptionsTests.swift */; };
+		A86E2031913A060FF1C6FA6A /* BeltBLEParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FBEDDDBA4D969CD04E58548 /* BeltBLEParserTests.swift */; };
+		AD24C69B11A1C9603CC651AC /* SignReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5314AAF2673782C4DFC3469 /* SignReader.swift */; };
+		CFAD2D37C76B8667F219DD9B /* BeltBLEBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33A68105234F9E7B65F849F0 /* BeltBLEBridge.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0E8591F6196EB726E23FFDD7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D00000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E00000000000000000000001;
+			remoteInfo = HeadsUp;
+		};
+		C00000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D00000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E00000000000000000000001;
+			remoteInfo = HeadsUp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E20000000000000000000002 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E20000000000000000000004 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		33A68105234F9E7B65F849F0 /* BeltBLEBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BeltBLEBridge.swift; sourceTree = "<group>"; };
+		654F2116A75B3E020FAB2254 /* HeadsUpUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HeadsUpUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		6571F7B81B5D34191BC5A5FF /* DeviceTrialUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceTrialUITests.swift; sourceTree = "<group>"; };
+		7215EA9F676AC80AA92C1157 /* BeltBLEParser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BeltBLEParser.swift; sourceTree = "<group>"; };
+		7FBEDDDBA4D969CD04E58548 /* BeltBLEParserTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BeltBLEParserTests.swift; sourceTree = "<group>"; };
+		911AA78E586112486F488559 /* SignReaderTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SignReaderTests.swift; sourceTree = "<group>"; };
+		A5314AAF2673782C4DFC3469 /* SignReader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SignReader.swift; sourceTree = "<group>"; };
+		B00000000000000000000001 /* HeadsUpApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadsUpApp.swift; sourceTree = "<group>"; };
+		B00000000000000000000002 /* DiagnosticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsView.swift; sourceTree = "<group>"; };
+		B00000000000000000000003 /* HazardLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HazardLogic.swift; sourceTree = "<group>"; };
+		B00000000000000000000004 /* DepthProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthProvider.swift; sourceTree = "<group>"; };
+		B00000000000000000000005 /* AlertController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertController.swift; sourceTree = "<group>"; };
+		B00000000000000000000006 /* HazardLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HazardLogicTests.swift; sourceTree = "<group>"; };
+		B00000000000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B00000000000000000000008 /* ObjectQueryInterface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ObjectQueryInterface.swift; sourceTree = "<group>"; };
+		B00000000000000000000011 /* ObjectQueryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Query/ObjectQueryService.swift; sourceTree = "<group>"; };
+		B00000000000000000000012 /* QueryDepthSampler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Query/QueryDepthSampler.swift; sourceTree = "<group>"; };
+		B00000000000000000000013 /* QueryGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Query/QueryGeometry.swift; sourceTree = "<group>"; };
+		B00000000000000000000014 /* QueryLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Query/QueryLogicTests.swift; sourceTree = "<group>"; };
+		B00000000000000000000015 /* SessionLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionLog.swift; sourceTree = "<group>"; };
+		B00000000000000000000016 /* ScreenSnapshotter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenSnapshotter.swift; sourceTree = "<group>"; };
+		B00000000000000000000017 /* SensorFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sim/SensorFixture.swift; sourceTree = "<group>"; };
+		B00000000000000000000018 /* SimulationLaunchOptionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulationLaunchOptionsTests.swift; sourceTree = "<group>"; };
+		EF390CD303B588A0E141B5B1 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		F00000000000000000000001 /* HeadsUp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HeadsUp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F00000000000000000000002 /* HeadsUpTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HeadsUpTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5DA085D6203F0356E72EBD34 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				863EB8FC6A3EF27C9878D94E /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D10000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D10000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		11B9A7B5B7ED65B9B1085DD0 /* OCR */ = {
+			isa = PBXGroup;
+			children = (
+				A5314AAF2673782C4DFC3469 /* SignReader.swift */,
+			);
+			name = OCR;
+			path = OCR;
+			sourceTree = "<group>";
+		};
+		74487B82C54E97E758C1FE84 /* BLE */ = {
+			isa = PBXGroup;
+			children = (
+				33A68105234F9E7B65F849F0 /* BeltBLEBridge.swift */,
+				7215EA9F676AC80AA92C1157 /* BeltBLEParser.swift */,
+			);
+			name = BLE;
+			path = BLE;
+			sourceTree = "<group>";
+		};
+		87DAA8A4388F338447F19C7C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				DB65AB6EB66F4417A8B1A589 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		88A0A38FA19CF24BABE3EDCA /* OCR */ = {
+			isa = PBXGroup;
+			children = (
+				911AA78E586112486F488559 /* SignReaderTests.swift */,
+			);
+			name = OCR;
+			path = OCR;
+			sourceTree = "<group>";
+		};
+		B97E4D52279D38143E635F67 /* HeadsUpUITests */ = {
+			isa = PBXGroup;
+			children = (
+				6571F7B81B5D34191BC5A5FF /* DeviceTrialUITests.swift */,
+			);
+			name = HeadsUpUITests;
+			path = HeadsUpUITests;
+			sourceTree = "<group>";
+		};
+		C162433373AB6175B3031B29 /* BLE */ = {
+			isa = PBXGroup;
+			children = (
+				7FBEDDDBA4D969CD04E58548 /* BeltBLEParserTests.swift */,
+			);
+			name = BLE;
+			path = BLE;
+			sourceTree = "<group>";
+		};
+		D20000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				D20000000000000000000002 /* HeadsUp */,
+				D20000000000000000000003 /* HeadsUpTests */,
+				D20000000000000000000004 /* . */,
+				87DAA8A4388F338447F19C7C /* Frameworks */,
+				B97E4D52279D38143E635F67 /* HeadsUpUITests */,
+			);
+			sourceTree = "<group>";
+		};
+		D20000000000000000000002 /* HeadsUp */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000001 /* HeadsUpApp.swift */,
+				B00000000000000000000002 /* DiagnosticsView.swift */,
+				B00000000000000000000003 /* HazardLogic.swift */,
+				B00000000000000000000004 /* DepthProvider.swift */,
+				B00000000000000000000005 /* AlertController.swift */,
+				B00000000000000000000008 /* ObjectQueryInterface.swift */,
+				B00000000000000000000011 /* ObjectQueryService.swift */,
+				B00000000000000000000012 /* QueryDepthSampler.swift */,
+				B00000000000000000000013 /* QueryGeometry.swift */,
+				B00000000000000000000015 /* SessionLog.swift */,
+				B00000000000000000000016 /* ScreenSnapshotter.swift */,
+				B00000000000000000000017 /* SensorFixture.swift */,
+				74487B82C54E97E758C1FE84 /* BLE */,
+				11B9A7B5B7ED65B9B1085DD0 /* OCR */,
+			);
+			path = HeadsUp;
+			sourceTree = "<group>";
+		};
+		D20000000000000000000003 /* HeadsUpTests */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000006 /* HazardLogicTests.swift */,
+				B00000000000000000000014 /* QueryLogicTests.swift */,
+				B00000000000000000000018 /* SimulationLaunchOptionsTests.swift */,
+				C162433373AB6175B3031B29 /* BLE */,
+				88A0A38FA19CF24BABE3EDCA /* OCR */,
+			);
+			path = HeadsUpTests;
+			sourceTree = "<group>";
+		};
+		D20000000000000000000004 /* . */ = {
+			isa = PBXGroup;
+			children = (
+				B00000000000000000000007 /* Info.plist */,
+				F00000000000000000000001 /* HeadsUp.app */,
+				F00000000000000000000002 /* HeadsUpTests.xctest */,
+				654F2116A75B3E020FAB2254 /* HeadsUpUITests.xctest */,
+			);
+			path = .;
+			sourceTree = "<group>";
+		};
+		DB65AB6EB66F4417A8B1A589 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				EF390CD303B588A0E141B5B1 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		87285F6F525A595230B6AE5A /* HeadsUpUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 145BD1A029250FD809A1D197 /* Build configuration list for PBXNativeTarget "HeadsUpUITests" */;
+			buildPhases = (
+				07581B6C50A841CB52809B47 /* Sources */,
+				5DA085D6203F0356E72EBD34 /* Frameworks */,
+				87D0C8139B43EDED1CF30D17 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				49AEE53CFA76616C72E9FF56 /* PBXTargetDependency */,
+			);
+			name = HeadsUpUITests;
+			productName = HeadsUpUITests;
+			productReference = 654F2116A75B3E020FAB2254 /* HeadsUpUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		E00000000000000000000001 /* HeadsUp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E50000000000000000000001 /* Build configuration list for PBXNativeTarget "HeadsUp" */;
+			buildPhases = (
+				E20000000000000000000001 /* Sources */,
+				D10000000000000000000001 /* Frameworks */,
+				E20000000000000000000002 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HeadsUp;
+			productName = HeadsUp;
+			productReference = F00000000000000000000001 /* HeadsUp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E00000000000000000000002 /* HeadsUpTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E50000000000000000000002 /* Build configuration list for PBXNativeTarget "HeadsUpTests" */;
+			buildPhases = (
+				E20000000000000000000003 /* Sources */,
+				D10000000000000000000002 /* Frameworks */,
+				E20000000000000000000004 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E30000000000000000000001 /* PBXTargetDependency */,
+			);
+			name = HeadsUpTests;
+			productName = HeadsUpTests;
+			productReference = F00000000000000000000002 /* HeadsUpTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D00000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2660;
+				ORGANIZATIONNAME = HeadsUp;
+				TargetAttributes = {
+					E00000000000000000000001 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					E00000000000000000000002 = {
+						CreatedOnToolsVersion = 26.6;
+					};
+				};
+			};
+			buildConfigurationList = E50000000000000000000003 /* Build configuration list for PBXProject "HeadsUp" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = D20000000000000000000001;
+			productRefGroup = D20000000000000000000004 /* . */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E00000000000000000000001 /* HeadsUp */,
+				E00000000000000000000002 /* HeadsUpTests */,
+				87285F6F525A595230B6AE5A /* HeadsUpUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		87D0C8139B43EDED1CF30D17 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		07581B6C50A841CB52809B47 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3AA1021378DEEDAD8B9781E9 /* DeviceTrialUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E20000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000001 /* HeadsUpApp.swift in Sources */,
+				A00000000000000000000002 /* DiagnosticsView.swift in Sources */,
+				A00000000000000000000003 /* HazardLogic.swift in Sources */,
+				A00000000000000000000004 /* DepthProvider.swift in Sources */,
+				A00000000000000000000005 /* AlertController.swift in Sources */,
+				A00000000000000000000008 /* ObjectQueryInterface.swift in Sources */,
+				A00000000000000000000011 /* ObjectQueryService.swift in Sources */,
+				A00000000000000000000012 /* QueryDepthSampler.swift in Sources */,
+				A00000000000000000000013 /* QueryGeometry.swift in Sources */,
+				A00000000000000000000015 /* SessionLog.swift in Sources */,
+				A00000000000000000000016 /* ScreenSnapshotter.swift in Sources */,
+				A00000000000000000000017 /* SensorFixture.swift in Sources */,
+				CFAD2D37C76B8667F219DD9B /* BeltBLEBridge.swift in Sources */,
+				481BA88C10E5D210C1520B4F /* BeltBLEParser.swift in Sources */,
+				AD24C69B11A1C9603CC651AC /* SignReader.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E20000000000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00000000000000000000006 /* HazardLogicTests.swift in Sources */,
+				A00000000000000000000014 /* QueryLogicTests.swift in Sources */,
+				A00000000000000000000018 /* SimulationLaunchOptionsTests.swift in Sources */,
+				A86E2031913A060FF1C6FA6A /* BeltBLEParserTests.swift in Sources */,
+				2ADBE8963612C6E878F1045D /* SignReaderTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		49AEE53CFA76616C72E9FF56 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = HeadsUp;
+			target = E00000000000000000000001 /* HeadsUp */;
+			targetProxy = 0E8591F6196EB726E23FFDD7 /* PBXContainerItemProxy */;
+		};
+		E30000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E00000000000000000000001 /* HeadsUp */;
+			targetProxy = C00000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3ACB8F3E255AD6AF3ABCC459 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.headsup.prototype.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = HeadsUp;
+			};
+			name = Debug;
+		};
+		DFC08F9F630EAD47FC18919E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.headsup.prototype.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = HeadsUp;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E40000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = W7V97JSAHQ;
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.headsup.prototype;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		E40000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = W7V97JSAHQ;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.headsup.prototype;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		E40000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.headsup.prototype.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HeadsUp.app/HeadsUp";
+			};
+			name = Debug;
+		};
+		E40000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.headsup.prototype.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/HeadsUp.app/HeadsUp";
+			};
+			name = Release;
+		};
+		E40000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		E40000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		145BD1A029250FD809A1D197 /* Build configuration list for PBXNativeTarget "HeadsUpUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DFC08F9F630EAD47FC18919E /* Release */,
+				3ACB8F3E255AD6AF3ABCC459 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E50000000000000000000001 /* Build configuration list for PBXNativeTarget "HeadsUp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E40000000000000000000001 /* Debug */,
+				E40000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E50000000000000000000002 /* Build configuration list for PBXNativeTarget "HeadsUpTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E40000000000000000000003 /* Debug */,
+				E40000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E50000000000000000000003 /* Build configuration list for PBXProject "HeadsUp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E40000000000000000000005 /* Debug */,
+				E40000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D00000000000000000000001 /* Project object */;
+}

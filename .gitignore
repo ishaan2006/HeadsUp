@@ -1,0 +1,9 @@
+*.pt
+*.xcworkspace/xcuserdata/
+.DS_Store
+.venv/
+DerivedData/
+__pycache__/
+build/
+samples/private/
+xcuserdata/
