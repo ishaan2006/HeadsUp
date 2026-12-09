@@ -1,6 +1,16 @@
+<div align="center">
+
 # HeadsUp
 
-**An iPhone LiDAR and ultrasonic belt prototype for obstacle awareness**
+### Obstacle awareness through iPhone LiDAR and a wearable ultrasonic sensor
+
+[Demo guide](docs/demo.md) · [Hardware and wiring](docs/hardware.md) · [Device trials](docs/test-matrix.md)
+
+<img src="artifacts/simulated/screenshot.png" width="320" alt="HeadsUp simulator running with generated sensor input">
+
+<sub>Simulator capture with generated sensor input. Hardware measurements appear below.</sub>
+
+</div>
 
 I built HeadsUp around two independent sensing paths. An iPhone turns scene depth into directional audio cues. An Arduino belt measures range and drives its own buzzer, so losing the phone connection leaves the belt working. Bluetooth lets a belt event request an object lookup from the phone.
 
