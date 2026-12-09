@@ -6,13 +6,31 @@
 
 [Demo guide](docs/demo.md) · [Hardware and wiring](docs/hardware.md) · [Device trials](docs/test-matrix.md)
 
-<img src="artifacts/simulated/screenshot.png" width="320" alt="HeadsUp simulator running with generated sensor input">
-
-<sub>Simulator capture with generated sensor input. Hardware measurements appear below.</sub>
-
 </div>
 
-I built HeadsUp around two independent sensing paths. An iPhone turns scene depth into directional audio cues. An Arduino belt measures range and drives its own buzzer, so losing the phone connection leaves the belt working. Bluetooth lets a belt event request an object lookup from the phone.
+<table>
+<tr>
+<td width="36%" align="center">
+<img src="artifacts/simulated/screenshot.png" width="230" alt="HeadsUp simulator showing a 0.40 m near patch over a three-by-three depth grid">
+<br><sub>Generated sensor input in the iOS simulator.</sub>
+</td>
+<td valign="middle">
+
+### Two independent sensing paths
+
+The iPhone divides LiDAR depth into a 3 × 3 grid and turns approaching obstacles into directional audio cues. The belt measures ultrasonic range and sounds its own buzzer. Both continue to work when the lookup service is offline.
+
+On the bench, the belt returned **826 valid echoes in 826 readings** over 62 seconds with the sensor stationary. Median range was **136.5 cm**, with a standard deviation of **0.14 cm**. That measures repeatability in one position. The reflector and mounting angle were uncertain.
+
+[Hardware measurements and wiring](docs/hardware.md)
+
+</td>
+</tr>
+</table>
+
+## How a lookup reaches the phone
+
+The BLE connection carries a trigger. The phone supplies the image, sends it to the detector on the local network and maps the returned boxes onto its depth data.
 
 ```mermaid
 flowchart LR
@@ -28,11 +46,11 @@ flowchart LR
 | Trial | Observed behavior |
 |---|---|
 | Disconnect the phone | The belt continued sensing. Its Bluetooth link reconnected automatically when the phone returned. |
-| Stop the detector service | The iPhone continued processing depth. |
-| Send six lookup requests from the phone over USB networking | All six returned HTTP 200 in **88–233 ms**. The phone faced the ceiling, so this trial measured transport and response time. |
+| Stop the detector service | The iPhone processed 310 more depth frames and reported the lookup service unavailable in 29 ms. |
+| Send six lookup requests from the phone over USB networking | All six returned HTTP 200 in **88–233 ms**. The phone faced the ceiling. Venue Wi-Fi failed all seven requests, consistent with client isolation. |
 | Remove the ultrasonic echo | Firmware reported an uncertain reading. Microphone recordings captured the buzzer tone and four alert rhythms. |
 
-[Hardware and pinout](docs/hardware.md) · [Device test matrix](docs/test-matrix.md) · [Demo guide](docs/demo.md)
+[Full device test matrix](docs/test-matrix.md)
 
 HeadsUp is a bench research prototype. Mobility use requires a white cane, guide dog or other established aid. Keep demonstrations away from stairs, roads and traffic, and use sighted participants without blindfolds.
 
@@ -77,20 +95,12 @@ clang++ -std=c++17 -Wall -Wextra -Werror belt/tests/belt_logic_test.cpp -o /tmp/
 ```
 `belt/diagnostic` prints `t_ms,echo_us,range_cm,VALID|NO_ECHO` at 115200 baud; send `b` (steady-level buzzer) or `t` (2.7 kHz tone). A missing echo is reported as UNCERTAIN, never as a floor drop.
 
-## Optional features (built after the core)
-- **BLE belt trigger** (`belt/main_ble`, `ios/HeadsUp/BLE`): the Uno advertises "HeadsUp Belt"; the app links as a central, shows link state and freshness, and a belt double press (or serial `q` for testing) starts the same Find path. Belt alarms never depend on the link. `belt/main` stays the known-good non-BLE sketch. See `docs/ble.md`.
-- **Sign reading** (`ios/HeadsUp/OCR`): "Read sign" runs Apple Vision text recognition offline on one frozen frame and speaks at most two short items (e.g. "Sign reads EXIT"). See `docs/ocr.md`.
-- **Simulation and unattended device trials**: `-simulateSensors YES` runs the whole lookup path in the simulator with generated input (`docs/simulation.md`). On a real phone, `-autoQuery chair -autoQueryRepeat N -backendURL URL` and `-autoReadSign YES` run trials without taps; the `HeadsUpUITests` target accepts the Bluetooth/Local Network prompts on a device:
-  ```sh
-  TEST_RUNNER_HEADSUP_BACKEND_URL=http://<mac-ip>:8000 xcodebuild -project ios/HeadsUp.xcodeproj -scheme HeadsUp \
-    -destination 'id=<device-udid>' -allowProvisioningUpdates DEVELOPMENT_TEAM=<team> \
-    -only-testing:HeadsUpUITests/DeviceTrialUITests/testDeviceTrial test
-  ```
-- **Networking note**: the venue Wi-Fi used for development isolated clients, so the phone could not reach the laptop over Wi-Fi. A USB-connected iPhone can reach the Mac over the USB network link (the Mac's `169.254.x.x` address on the iPhone interface, e.g. `ifconfig en11`). For a wireless demo, use a network without client isolation (for example the phone's hotspot) and re-test.
+## Object lookup and sign reading
 
-## What is and is not verified (summary; the matrix is authoritative)
-- Verified on real hardware: LiDAR depth and left/center/right mapping (partial); phone -> detector lookups over the USB link (6/6 HTTP 200, 88-233 ms); belt BLE link, belt-triggered lookup (injected trigger) and automatic reconnect; detector-down handling with depth continuing (R1); belt survives phone loss (R2); belt sensing, near-object, no-echo -> UNCERTAIN, mute, button polarity; buzzer tone and four rhythms recorded by microphone; on-device sign-reading pipeline (no sign in view).
-- Not yet verified: any positive object or sign detection on the phone (it lay face-up at a ceiling), padded-obstacle approach (W2), 10-trial direction test (W3), walking floor tests (B1/B2), real double press, venue Wi-Fi path, door benchmark (D1-D3), battery run.
+- **Belt trigger.** The optional BLE sketch advertises the Uno as “HeadsUp Belt.” A double press starts Find on the phone. Bench trials used an injected trigger and verified reconnection after link loss. [BLE protocol and trials](docs/ble.md)
+- **Read sign.** Apple Vision reads one frozen frame offline and speaks up to two short items. The pipeline ran on the device with no sign in view. [OCR behavior](docs/ocr.md)
+- **Simulator.** Launch with `-simulateSensors YES` to exercise the depth grid and lookup path with deterministic input. [Run the simulation](docs/simulation.md)
 
-## Known limitations
-One narrow-beam ultrasonic sensor cannot guarantee drop-off detection; "POSSIBLE_FLOOR_CHANGE" means only a repeated long valid range. The phone's screen faces the wearer when chest mounted, so object lookup is handheld. Door depth is omitted when unreliable. Thresholds are engineering starting values, not validated safety limits.
+## Boundaries of the prototype
+
+The single ultrasonic beam can flag a repeated long range. It cannot reliably identify a drop-off. The phone faces the wearer when chest-mounted, so object lookup is handheld. Positive object and sign detections on the phone, walking trials, and battery endurance remain open. The thresholds are bench settings. This prototype has no established mobility-safety performance. [Trial records](docs/test-matrix.md)
